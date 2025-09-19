@@ -1,0 +1,41 @@
+pre-commit:
+  parallel: true
+  commands:
+    tailwind-colors-check:
+      glob: "**/*.{ts,tsx,js,jsx}"
+      run: bash scripts/check-tailwind-colors.sh
+    frontend-lint:
+      glob: "**/*.{tsx,ts,mts,mcs,mjs,cjs,js,json,md,yml,yaml}"
+      run: cd frontend && npm run lint
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase
+    frontend-format:
+      glob: "**/*.{tsx,ts,mts,mcs,mjs,cjs,js,json,md,yml,yaml}"
+      run: cd frontend && npm run format
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase
+    frontend-knip:
+      glob: "**/*.{tsx,ts,mts,mcs,mjs,cjs,js,json,md,yml,yaml}"
+      run: cd frontend && npm run knip
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase
+    backend-lint:
+      glob: "**/*.py"
+      run: cd backend && uv run ruff check --fix .
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase
+    backend-format:
+      glob: "**/*.py"
+      run: cd backend && uv run ruff format .
+      stage_fixed: true
+      skip:
+        - merge
+        - rebase

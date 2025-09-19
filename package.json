@@ -1,0 +1,17 @@
+{
+  "name": "vite-python-template",
+  "version": "1.0.0",
+  "description": "Vite + Python template with Flask backend and React frontend",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"cd backend && uv run python main.py\" \"cd frontend && npm run dev\"",
+    "setup": "cd frontend && npm install && cd ../backend && uv sync",
+    "install:lefthook": "lefthook install"
+  },
+  "keywords": ["vite", "react", "flask", "python", "template"],
+  "author": "",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "lefthook": "^1.13.0"
+  }
+}

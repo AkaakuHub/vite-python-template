@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/main.tsx", "src/App.tsx"],
+  "ignore": ["dist", "node_modules", "vite.config.ts"],
+  "ignoreDependencies": [
+    "@tailwindcss/vite",
+    "eslint-plugin-react-hooks",
+    "eslint-plugin-react-refresh",
+    "typescript-eslint"
+  ]
+}
